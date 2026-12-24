@@ -1,0 +1,33 @@
+name: Publish diagnostic CIME pack
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and stage release assets
+        run: |
+          python3 tools/validate-pack.py zh
+          mkdir -p dist
+          cp manifest.json dist/
+          python3 - <<'PY'
+          import hashlib, json, pathlib, shutil
+          m=json.load(open('manifest.json'))
+          for pack in m['packs']:
+              for asset in pack['assets']:
+                  source=pathlib.Path('Lexicons')/asset['path']
+                  data=source.read_bytes()
+                  assert len(data)==asset['byteCount']
+                  assert hashlib.sha256(data).hexdigest()==asset['sha256']
+                  shutil.copy2(source,pathlib.Path('dist')/asset['url'].rsplit('/',1)[-1])
+          PY
+      - name: Publish v0.1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v0.1.0 dist/* --target "$GITHUB_SHA" --title "Xiaohe CIME diagnostic v0.1.0" --notes "Experimental Clink-only pack. Read README and licenses before testing. Not a production dictionary."
