@@ -1,0 +1,65 @@
+# Rime dictionary
+# encoding: utf-8
+#
+#
+# https://github.com/iDvel/rime-ice
+# ------- 扩展词库 -------
+#
+#
+# 只保留三个字及以上的
+# 与 base 没有重复
+# 通过朴素的脚本和勤劳的双手完成了注音
+#
+#
+# - 日常更新的一些
+# - tencent.dict.yaml 中的多音字
+# - 简化字八股文 https://github.com/rime/rime-essay-simp
+---
+name: ext
+version: "2026-12-12"
+sort: by_weight
+...
+# +_+
+啊啊啊啊啊啊	a a a a a a	100
+阿爸父	a ba fu	100
+阿巴拉契亚	a ba la qi ya	100
+阿巴桑	a ba sang	100
+阿拔斯王朝	a ba si wang chao	100
+阿巴特	a ba te	100
+阿拜多斯	a bai duo si	100
+阿贝尔	a bei er	100
+阿贝尔奖	a bei er jiang	100
+阿鼻地狱	a bi di yu	100
+阿比西尼亚	a bi xi ni ya	100
+阿比西尼亚人	a bi xi ni ya ren	100
+阿宾正传	a bin zheng zhuan	100
+阿兵的快乐生活	a bing de kuai le sheng huo	100
+阿伯丁	a bo ding	100
+阿柏怪	a bo guai	100
+阿柏克兹亚	a bo ke zi ya	100
+阿波连	a bo lian	100
+阿波尼亚	a bo ni ya	100
+阿柏蛇	a bo she	100
+阿勃梭鲁	a bo suo lu	100
+阿布达	a bu da	100
+阿布达比	a bu da bi	100
+阿不都	a bu du	100
+阿布都	a bu du	100
+阿不都海米提	a bu du hai mi ti	100
+阿布杜拉曼	a bu du la man	100
+阿卜杜勒	a bu du le	100
+阿卜杜勒-阿齐兹	a bu du le a qi zi	100
+阿卜杜勒-贾巴尔	a bu du le jia ba er	100
+阿卜杜勒·萨拉姆	a bu du le sa la mu	100
+阿卜杜萨拉姆	a bu du sa la mu	100
+阿布都沙拉木	a bu du sha la mu	100
+阿布尔	a bu er	100
+阿不福思	a bu fu si	100
+阿布哈兹	a bu ha zi	100
+阿布加	a bu jia	100
+阿布拉莫维奇	a bu la mo wei qi	100
+阿不来提·阿不都热西提	a bu lai ti a bu du re xi ti	100
+阿布旅行手记	a bu lv xing shou ji	100
+阿布瑞	a bu rui	100
+阿布瑞尤	a bu rui you	100
+阿布沙耶夫	a bu sha ye fu	100
