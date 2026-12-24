@@ -31,3 +31,10 @@ python3 tools/validate-pack.py zh
 python3 tools/build-ime-table.py zh source/zh-ime.tsv
 python3 tools/validate-pack.py zh
 ```
+
+## 真机验收（2026-12-24）
+- v0.1.1 简体全拼对照出现诊断汉字，证明社区 CIME 表确实已进入当前运行环境。
+- 切换简体小鹤双拼，输入同一组对应的双拼码，未出现两种路径的哨兵。与官方文档只支持简体全拼的描述吻合；本次测试不能证明所有版本永远不支持小鹤。
+- 不扩大 CIME 词库，不发布无效的大包；恢复官方简体中文语言包，继续保留小鹤双拼布局，保留已验证的插件为可选补充。插件候选不是内核候选。
+- 原生中文句子转换使用独立的词与双元模型，通用神经语言包不会重新排序拼音组合。参考 https://www.anti.ltd/docs/clink/languages 与 https://www.anti.ltd/docs/clink/reference/repositories 。
+- 后续启动条件：官方明确支持简体小鹤双拼读取社区 CIME，或开放可导入的中文词/双元模型。先重跑本诊断，再扩充真实缺词；不覆盖整个原生候选模型。
